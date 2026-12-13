@@ -1,0 +1,131 @@
+{
+  "brand": {
+    "name": "The Bahar Foods",
+    "englishName": "The Bahar Foods",
+    "tagline": "चव अशी, जी जिभेवर रेंगाळेल!",
+    "locationShort": "Mayani, Khatav, Satara"
+  },
+  "announcement": {
+    "text": "Authentic taste from Mayani, Satara — now online (Phase 01 Preview with Sample Catalogue)."
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "story": "Our Story",
+    "gifting": "Festive Gifting",
+    "contact": "Contact",
+    "account": "Account",
+    "cart": "Bag",
+    "menu": "Menu",
+    "switchLanguage": "मराठी"
+  },
+  "hero": {
+    "eyebrow": "Mayani • Satara • Authentic Maharashtrian Heritage",
+    "headline": "A Celebration of Authentic Taste.",
+    "subtitle": "The warmth of tradition and crisp regional flavours, thoughtfully packed for your home.",
+    "primaryCta": "Explore Collection",
+    "secondaryCta": "Read Our Story",
+    "provisionalNote": "Note: Delivery coverage and service timelines are provisional until confirmed by the business."
+  },
+  "values": {
+    "heading": "The Bahar Standard",
+    "items": {
+      "heritage": {
+        "title": "Trusted Local Roots",
+        "description": "Grounded in the everyday goodwill of Bahar Hotel, Bahar Namkeen & Sweets, and Bahar Cold Drinks."
+      },
+      "smallBatch": {
+        "title": "Small-Batch Craft",
+        "description": "Traditional sweets, crisp namkeen, and bakery favourites prepared with disciplined attention to flavour."
+      },
+      "transparent": {
+        "title": "Honest Ingredient Clarity",
+        "description": "Clear ingredient lists, allergen notes, and storage guidance on every product page."
+      },
+      "gifting": {
+        "title": "Thoughtful Festive Gifting",
+        "description": "Curated boxes designed for weddings, Diwali, and family celebrations."
+      }
+    }
+  },
+  "categories": {
+    "eyebrow": "Browse by Category",
+    "heading": "From Heritage Mithai to Crisp Farsan",
+    "viewAll": "View All"
+  },
+  "products": {
+    "eyebrow": "Sample Catalogue",
+    "heading": "Featured Creations",
+    "sampleBadge": "Sample Product",
+    "addToCart": "Add to Bag",
+    "viewDetails": "View Details",
+    "ingredients": "Ingredients",
+    "allergens": "Allergen Information",
+    "storage": "Storage Instructions",
+    "shelfLife": "Shelf Life",
+    "days": "days",
+    "backToShop": "Back to Shop"
+  },
+  "craftsmanship": {
+    "eyebrow": "Ingredients & Craft",
+    "heading": "Disciplined Technique Behind Every Flavour",
+    "body": "At Chandni Chowk in Mayani, our kitchen honours time-tested Maharashtrian recipes—from slow-roasted multi-grain bhajani to aromatic ghee-bound laddus.",
+    "points": [
+      "Balanced regional spice blends and traditional roasting",
+      "Clean, food-safe packaging practices",
+      "Clear ingredient, allergen, and shelf-life transparency"
+    ]
+  },
+  "story": {
+    "eyebrow": "Our Heritage",
+    "heading": "From Bahar Hotel to The Bahar Foods",
+    "body": "In Mayani (Khatav Taluka, Satara District), Bahar Hotel, Bahar Namkeen & Sweets, and Bahar Cold Drinks have built lasting community trust. The Bahar Foods brings our packaged sweets, namkeen, farsan, bakery delights, dry fruits, and festive hampers into a dedicated digital storefront.",
+    "secondaryNote": "Bahar Hotel and Bahar Cold Drinks continue to serve guests locally in Mayani."
+  },
+  "gifting": {
+    "eyebrow": "Festivals & Celebrations",
+    "heading": "Gifting Worth Sharing",
+    "body": "Curated assortments of traditional mithai, savoury namkeen, and select dry fruits crafted for weddings, Diwali, and warm hospitality.",
+    "cta": "Explore Gift Hampers"
+  },
+  "regional": {
+    "eyebrow": "Regional Identity",
+    "heading": "Rooted in Satara & Western Maharashtra",
+    "body": "From Mayani, Khatav, and Man Taluka to Vita, Vaduj, Dahiwadi, Mhaswad, Sangli, Kolhapur, and Pune—we celebrate the culinary character of our region."
+  },
+  "contact": {
+    "eyebrow": "Visit or Reach Out",
+    "heading": "Location & Contact",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "socialLabel": "Social Channels",
+    "instagram": "Instagram",
+    "youtube": "YouTube"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "trademarkNote": "The Bahar Foods — Phase 01 Development Build.",
+    "adminLink": "Admin Portal"
+  },
+  "cart": {
+    "title": "Your Shopping Bag",
+    "empty": "Your bag is currently empty.",
+    "subtotal": "Subtotal",
+    "checkoutNotice": "Live checkout and online payments are scheduled for a later phase.",
+    "remove": "Remove",
+    "close": "Close"
+  },
+  "shop": {
+    "title": "All Products",
+    "subtitle": "Products shown in Phase 01 are clearly marked sample catalogue items.",
+    "allCategories": "All Categories",
+    "empty": "No products found in this category."
+  },
+  "account": {
+    "title": "Customer Account",
+    "signInPrompt": "Sign in to view your account details and saved preferences.",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "signedInAs": "Signed in as"
+  }
+}

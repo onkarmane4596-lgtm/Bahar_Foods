@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#35231C"/>
+  <circle cx="600" cy="450" r="340" stroke="#B89557" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="600" cy="450" r="270" stroke="#C65D32" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="600" cy="450" r="210" fill="#4A3228"/>
+  <circle cx="540" cy="410" r="56" fill="#C65D32"/>
+  <circle cx="660" cy="410" r="56" fill="#B89557"/>
+  <circle cx="600" cy="510" r="58" fill="#D98A4E"/>
+  <circle cx="540" cy="410" r="14" fill="#FFF8ED" fill-opacity="0.7"/>
+  <circle cx="660" cy="410" r="14" fill="#FFF8ED" fill-opacity="0.7"/>
+  <circle cx="600" cy="510" r="14" fill="#FFF8ED" fill-opacity="0.7"/>
+  <text x="600" y="790" text-anchor="middle" fill="#B89557" font-family="Georgia, serif" font-size="22" letter-spacing="6">THE BAHAR FOODS • MAYANI</text>
+</svg>

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #C65D32;
+  --color-terracotta-dark: #A54924;
+  --color-cocoa: #35231C;
+  --color-cocoa-muted: #5A433A;
+  --color-ivory: #FFF8ED;
+  --color-ivory-warm: #F7ECDA;
+  --color-gold: #B89557;
+  --color-olive: #626D45;
+  --color-border-warm: #E5D6C1;
+
+  --font-display-mr: var(--font-tiro-marathi), Georgia, serif;
+  --font-body-mr: var(--font-mukta), system-ui, sans-serif;
+  --font-display-en: var(--font-cormorant), Georgia, serif;
+  --font-body-en: var(--font-manrope), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #FFF8ED;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #F7ECDA;
+  --text-primary: #35231C;
+  --text-secondary: #5A433A;
+  --accent-primary: #C65D32;
+  --accent-gold: #B89557;
+  --accent-olive: #626D45;
+  --border-subtle: #E5D6C1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Locale-aware typography */
+html[lang="mr"] body {
+  font-family: var(--font-body-mr);
+}
+
+html[lang="mr"] h1,
+html[lang="mr"] h2,
+html[lang="mr"] h3,
+html[lang="mr"] .font-display {
+  font-family: var(--font-display-mr);
+  letter-spacing: 0;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-body-en);
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .font-display {
+  font-family: var(--font-display-en);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid editorial scale (max <= 2.5x min for WCAG 1.4.4 resize compliance) */
+.text-hero-display {
+  font-size: clamp(2.35rem, 1.55rem + 3.2vw, 4.85rem);
+  line-height: 1.1;
+}
+
+.text-section-display {
+  font-size: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+  line-height: 1.18;
+}
+
+/* Native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgb(53 35 28 / 0.52);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid #C65D32;
+  outline-offset: 3px;
+}
