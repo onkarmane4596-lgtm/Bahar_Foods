@@ -110,3 +110,15 @@ dialog::backdrop {
   outline: 2px solid #C65D32;
   outline-offset: 3px;
 }
+
+.brand-seal {display:block;position:relative;width:88px;height:58px;overflow:hidden;mix-blend-mode:multiply}
+.brand-seal img {position:absolute;width:134px;max-width:none;top:-44px;left:-24px}
+html:lang(mr) body :is(p,span,button,a) {letter-spacing:normal}
+[lang="mr"] {font-family:var(--font-body-mr)}
+main section[id] {scroll-margin-top:90px}
+button {cursor:pointer}
+@media(max-width:380px){
+  .brand-seal {width:67px;height:47px}
+  .brand-seal img {width:102px;left:-18px;top:-33px}
+  header button {padding-inline:5px}
+}

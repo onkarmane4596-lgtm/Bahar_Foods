@@ -1,83 +1,201 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Gift, Play, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowRight, MapPin } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import type { Locale } from '@/types/domain';
+import { formatInrFromPaise } from '@/lib/utilities/money';
+import type { Locale, ProductRecord } from '@/types/domain';
+import './showcase.css';
 
-export function HeroSection() {
+function ShopVisit({ onEnter }: { onEnter?: () => void }) {
   const t = useTranslations('hero');
-  const locale = useLocale() as Locale;
-
+  const [ready, setReady] = useState(false);
   return (
-    <section className="relative overflow-hidden border-b border-gold/25 bg-cocoa text-ivory">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-22 lg:grid-cols-12 lg:gap-14 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="lg:col-span-7"
-        >
-          <div className="inline-flex items-center gap-2 border border-gold/35 bg-ivory/5 px-3.5 py-1.5 text-[0.72rem] font-semibold tracking-[0.18em] text-gold uppercase">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t('eyebrow')}</span>
-          </div>
-
-          <h1 className="text-hero-display font-display mt-5 font-semibold text-ivory">
-            {t('headline')}
-          </h1>
-
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
-            {t('subtitle')}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/shop"
-              className="inline-flex min-h-12 items-center gap-2 bg-terracotta px-7 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-terracotta-dark"
-            >
-              <span>{t('primaryCta')}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/#our-story"
-              className="inline-flex min-h-12 items-center border border-gold/50 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-gold"
-            >
-              {t('secondaryCta')}
-            </Link>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-ivory/15 pt-5 text-xs text-ivory/70">
-            <span>{locale === 'mr' ? 'द बहार फूड्स • मायणी' : 'The Bahar Foods • Mayani'}</span>
-            <span aria-hidden="true" className="text-gold/50">
-              •
-            </span>
-            <span>{t('provisionalNote')}</span>
-          </div>
-        </motion.div>
-
-        <div className="lg:col-span-5">
-          <div className="relative border border-gold/40 p-2.5">
-            <div className="relative aspect-[4/3] overflow-hidden bg-cocoa">
-              <Image
-                src="/images/placeholders/hero-mithai.svg"
-                alt={t('headline')}
-                fill
-                priority
-                fetchPriority="high"
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 42vw"
-              />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between border-t border-gold/25 pt-2 text-[0.7rem] tracking-widest text-gold uppercase">
-              <span>{locale === 'mr' ? 'चव अशी, जी जिभेवर रेंगाळेल!' : 'Authentic Taste'}</span>
-              <span>Satara, IN</span>
-            </div>
+    <div className="visit" data-ready={ready}>
+      <div className="street">
+        <Image
+          src="/images/brand/mayani.webp"
+          alt={t('streetAlt')}
+          fill
+          unoptimized
+          onLoad={() => setReady(true)}
+          loading="eager"
+        />
+        <div className="door" aria-hidden="true">
+          <div className="shutter">
+            <span lang="mr">बहार</span>
           </div>
         </div>
       </div>
+      <div className="visit-footer">
+        <div>
+          <p className="kicker">{t('location')}</p>
+          <h2 className="font-display">{t('welcome')}</h2>
+        </div>
+        {onEnter ? (
+          <button className="order-link" onClick={onEnter}>
+            <Gift size={18} />
+            {t('unwrap')}
+          </button>
+        ) : (
+          <Link href="/shop" className="order-link">
+            {t('primaryCta')}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TastingBox({ products, close }: { products: ProductRecord[]; close: () => void }) {
+  const [index, setIndex] = useState(0);
+  const t = useTranslations();
+  const locale = useLocale() as Locale;
+  const product = products[index] ?? products[0];
+  if (!product)
+    return (
+      <Link className="order-link" href="/shop" onClick={close}>
+        {t('nav.shop')}
+      </Link>
+    );
+  const variant = product.variants.find((item) => item.is_default) ?? product.variants[0];
+  return (
+    <div className="tasting">
+      <div className="paper" aria-hidden="true">
+        <span className="seal">
+          <Image src="/images/brand/bahar.png" alt="" width={105} height={110} unoptimized />
+        </span>
+        <i />
+        <i />
+      </div>
+      <div className="plate" key={product.id}>
+        <Image
+          src={product.cover_image_url || '/images/placeholders/sweets.svg'}
+          alt={product.name}
+          fill
+          sizes="(min-width: 760px) 430px, 68vw"
+          loading="eager"
+          className="object-cover"
+        />
+      </div>
+      <div className="tasting-copy">
+        <div aria-live="polite" aria-atomic="true">
+          <p className="kicker">
+            {product.is_sample ? t('products.sampleBadge') : product.category_name} · {index + 1} /{' '}
+            {products.length}
+          </p>
+          <h2 className="font-display">{product.name.replace(/\s*\((Sample|नमुना)\)$/, '')}</h2>
+          <p className="tasting-summary">{product.short_description}</p>
+          {variant && (
+            <p className="pack">
+              {formatInrFromPaise(variant.price_paise, locale)} ·{' '}
+              {locale === 'mr' ? variant.label_mr : variant.label_en}
+            </p>
+          )}
+        </div>
+        <div className="tasting-actions">
+          <Link className="order-link" href={`/product/${product.slug}`} onClick={close}>
+            {t('products.viewDetails')} <ArrowUpRight size={18} />
+          </Link>
+          {products.length > 1 && (
+            <>
+              <button
+                className="round"
+                aria-label={t('hero.previous')}
+                onClick={() => setIndex((index + products.length - 1) % products.length)}
+              >
+                <ArrowLeft size={19} />
+              </button>
+              <button
+                className="round"
+                aria-label={t('hero.next')}
+                onClick={() => setIndex((index + 1) % products.length)}
+              >
+                <ArrowRight size={19} />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function HeroSection({ featuredProducts }: { featuredProducts: ProductRecord[] }) {
+  const t = useTranslations('hero');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [scene, setScene] = useState<'street' | 'box' | null>(null);
+  function open(next: 'street' | 'box') {
+    setScene(next);
+    dialog.current?.showModal();
+  }
+  function close() {
+    dialog.current?.close();
+  }
+
+  return (
+    <section className="bahar-hero">
+      <div className="hero-art">
+        <Image
+          src="/images/brand/mithai.webp"
+          alt={t('artAlt')}
+          fill
+          priority
+          sizes="(max-width: 740px) 175vw, 100vw"
+        />
+        <div aria-hidden="true" className="sparks">
+          {Array.from({ length: 18 }, (_, i) => (
+            <i
+              key={i}
+              style={{ left: 49 + ((i * 17) % 47) + '%', animationDelay: i * 0.16 + 's' }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="kicker">{t('location')}</p>
+          <h1>
+            {t('lineOne')} <em>{t('lineTwo')}</em>
+          </h1>
+          <p className="hero-description">{t('subtitle')}</p>
+          <div className="hero-actions">
+            <Link className="order-link" href="/shop">
+              {t('primaryCta')}
+              <ArrowRight size={18} />
+            </Link>
+            <button className="visit-link" onClick={() => open('street')}>
+              <span className="round">
+                <Play fill="currentColor" size={14} />
+              </span>
+              {t('visit')}
+            </button>
+          </div>
+        </div>
+      </div>
+      {featuredProducts.length > 0 && (
+        <button onClick={() => open('box')} className="box-hotspot">
+          <Gift size={17} />
+          {t('unwrap')}
+          <ArrowUpRight size={16} />
+        </button>
+      )}
+      <dialog
+        ref={dialog}
+        className="bahar-tour"
+        aria-label={t('visit')}
+        onClose={() => setScene(null)}
+      >
+        <button className="round close-tour" onClick={close} aria-label={t('close')}>
+          <X size={20} />
+        </button>
+        {scene === 'street' && (
+          <ShopVisit onEnter={featuredProducts.length ? () => setScene('box') : undefined} />
+        )}
+        {scene === 'box' && <TastingBox products={featuredProducts} close={close} />}
+      </dialog>
     </section>
   );
 }

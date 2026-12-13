@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
     <button
       type="button"
       onClick={handleSwitch}
-      className="inline-flex min-h-9 items-center gap-1.5 border border-border-warm bg-ivory-warm/70 px-3 py-1.5 text-xs font-semibold text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+      className="inline-flex min-h-9 items-center gap-1.5 px-1 sm:px-3 py-1.5 text-xs font-semibold text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
       aria-label={`Switch language to ${nextLocale === 'en' ? 'English' : 'Marathi'}`}
     >
       <Globe className="h-3.5 w-3.5" aria-hidden="true" />
