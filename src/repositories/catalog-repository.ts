@@ -1,6 +1,13 @@
 import { createClient } from '@/lib/supabase/server';
 import type { CategoryRecord, Locale, ProductRecord } from '@/types/domain';
 
+const previewCategories = new Set(['sweets', 'namkeen', 'farsan', 'bakery', 'dry-fruits', 'gift-hampers']);
+
+function categoryArt(slug: string | undefined, preview: boolean) {
+  const category = slug && previewCategories.has(slug) ? slug : 'sweets';
+  return `/images/placeholders/${category}.${preview ? 'webp' : 'svg'}`;
+}
+
 const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
   mr: [
     {
@@ -10,7 +17,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'पारंपरिक मिठाई',
       description: 'सण-उत्सव आणि खास प्रसंगांसाठी अस्सल पारंपरिक गोड पदार्थ.',
-      image_url: '/images/placeholders/sweets.svg',
+      image_url: '/images/placeholders/sweets.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111102',
@@ -19,7 +26,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'खमंग नमकीन',
       description: 'चहासोबत किंवा प्रवासात आस्वाद घेण्यासाठी कुरकुरीत आणि चविष्ट नमकीन.',
-      image_url: '/images/placeholders/namkeen.svg',
+      image_url: '/images/placeholders/namkeen.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111103',
@@ -28,7 +35,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'ताजे फरसाण',
       description: 'रोजच्या नाश्त्यासाठी आणि पाहुणचारासाठी खमंग फरसाण.',
-      image_url: '/images/placeholders/farsan.svg',
+      image_url: '/images/placeholders/farsan.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111104',
@@ -37,7 +44,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'बेकरी उत्पादने',
       description: 'बटर बिस्किटे, नानकटाई आणि ताजी बेकरी उत्पादने.',
-      image_url: '/images/placeholders/bakery.svg',
+      image_url: '/images/placeholders/bakery.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111105',
@@ -46,7 +53,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'सुकामेवा',
       description: 'निवडक काजू, बदाम, पिस्ता आणि प्रीमियम सुकामेवा.',
-      image_url: '/images/placeholders/dry-fruits.svg',
+      image_url: '/images/placeholders/dry-fruits.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111106',
@@ -55,7 +62,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'सणासुदीचे गिफ्ट हॅम्पर्स',
       description: 'दिवाळी, लग्नसराई आणि खास भेटवस्तूंसाठी आकर्षक गिफ्ट बॉक्सेस.',
-      image_url: '/images/placeholders/hampers.svg',
+      image_url: '/images/placeholders/gift-hampers.webp',
     },
   ],
   en: [
@@ -66,7 +73,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Traditional Sweets',
       description: 'Authentic Maharashtrian and Indian mithai crafted for celebrations.',
-      image_url: '/images/placeholders/sweets.svg',
+      image_url: '/images/placeholders/sweets.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111102',
@@ -75,7 +82,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Artisanal Namkeen',
       description: 'Crisp, savoury snacks seasoned with balanced regional spices.',
-      image_url: '/images/placeholders/namkeen.svg',
+      image_url: '/images/placeholders/namkeen.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111103',
@@ -84,7 +91,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Fresh Farsan',
       description: 'Classic Maharashtrian farsan varieties prepared in small batches.',
-      image_url: '/images/placeholders/farsan.svg',
+      image_url: '/images/placeholders/farsan.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111104',
@@ -93,7 +100,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Bakery Delights',
       description: 'Crisp rusks, nankhatai, and heritage bakery favourites.',
-      image_url: '/images/placeholders/bakery.svg',
+      image_url: '/images/placeholders/bakery.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111105',
@@ -102,7 +109,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Select Dry Fruits',
       description: 'Hand-sorted whole nuts and festive dry fruit assortments.',
-      image_url: '/images/placeholders/dry-fruits.svg',
+      image_url: '/images/placeholders/dry-fruits.webp',
     },
     {
       id: '11111111-1111-4111-8111-111111111106',
@@ -111,7 +118,7 @@ const SAMPLE_CATEGORIES: Record<Locale, CategoryRecord[]> = {
       is_published: true,
       name: 'Festive Gift Hampers',
       description: 'Curated mithai and dry-fruit gift boxes for weddings and festivals.',
-      image_url: '/images/placeholders/hampers.svg',
+      image_url: '/images/placeholders/gift-hampers.webp',
     },
   ],
 };
@@ -148,7 +155,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
         : 'Store in an airtight container in a cool, dry place.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/sweets.svg',
+      cover_image_url: '/images/placeholders/sweets.webp',
       variants: [
         {
           id: 'v-kp-250',
@@ -207,7 +214,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
         : 'Keep in an airtight jar at room temperature.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/sweets.svg',
+      cover_image_url: '/images/placeholders/laddu.webp',
       variants: [
         {
           id: 'v-bl-250',
@@ -266,7 +273,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
         : 'Store in an airtight container away from moisture.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/namkeen.svg',
+      cover_image_url: '/images/placeholders/namkeen.webp',
       variants: [
         {
           id: 'v-bc-250',
@@ -325,7 +332,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
         : 'Keep tightly sealed to retain crispness.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/farsan.svg',
+      cover_image_url: '/images/placeholders/farsan.webp',
       variants: [
         {
           id: 'v-kb-250',
@@ -369,7 +376,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
       storage_instructions: isMr ? 'हवाबंद डब्यात ठेवा.' : 'Store in an airtight tin.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/bakery.svg',
+      cover_image_url: '/images/placeholders/bakery.webp',
       variants: [
         {
           id: 'v-cn-250',
@@ -417,7 +424,7 @@ function buildSampleProducts(locale: Locale): ProductRecord[] {
         : 'Store in a cool, dry place.',
       seo_title: null,
       seo_description: null,
-      cover_image_url: '/images/placeholders/hampers.svg',
+      cover_image_url: '/images/placeholders/gift-hampers.webp',
       variants: [
         {
           id: 'v-uh-box',
@@ -483,7 +490,7 @@ export async function getPublishedCategories(locale: Locale): Promise<CatalogRes
         is_published: row.is_published,
         name: tr?.name ?? row.slug,
         description: tr?.description ?? null,
-        image_url: `/images/placeholders/${row.slug}.svg`,
+        image_url: categoryArt(row.slug, true),
       };
     });
 
@@ -595,7 +602,10 @@ export async function getPublishedProducts(
         storage_instructions: tr?.storage_instructions ?? null,
         seo_title: tr?.seo_title ?? null,
         seo_description: tr?.seo_description ?? null,
-        cover_image_url: `/images/placeholders/${cat?.slug ?? 'sweets'}.svg`,
+        cover_image_url:
+          row.is_sample && row.slug === 'besan-laddu-sample'
+            ? '/images/placeholders/laddu.webp'
+            : categoryArt(cat?.slug, row.is_sample),
         variants: Array.isArray(row.product_variants) ? row.product_variants : [],
       };
     });

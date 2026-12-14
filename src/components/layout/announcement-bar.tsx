@@ -4,8 +4,11 @@ export function AnnouncementBar() {
   const t = useTranslations('announcement');
 
   return (
-    <div className="bg-cocoa text-ivory border-b border-gold/25 px-4 py-2 text-center text-xs tracking-wide sm:text-sm">
-      <p className="mx-auto max-w-5xl font-medium">{t('text')}</p>
+    <div className="flex items-center justify-center gap-5 bg-[#501b18] px-4 py-1.5 text-center text-sm text-[#ffe3ae]">
+      <p lang="mr" className="hidden font-medium sm:block">
+        ✧　{t('text')}　✧
+      </p>
+      <span className="text-xs">{t('preview')}</span>
     </div>
   );
 }

@@ -50,7 +50,7 @@ export default async function HomePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HeroSection />
+      <HeroSection featuredProducts={productsRes.data} />
       <HomeSections
         categories={categoriesRes.data}
         featuredProducts={productsRes.data}

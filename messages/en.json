@@ -6,7 +6,8 @@
     "locationShort": "Mayani, Khatav, Satara"
   },
   "announcement": {
-    "text": "Authentic taste from Mayani, Satara — now online (Phase 01 Preview with Sample Catalogue)."
+    "text": "चव अशी, जी जिभेवर रेंगाळेल!",
+    "preview": "Sample catalogue · Illustrative images"
   },
   "nav": {
     "home": "Home",
@@ -20,12 +21,19 @@
     "switchLanguage": "मराठी"
   },
   "hero": {
-    "eyebrow": "Mayani • Satara • Authentic Maharashtrian Heritage",
-    "headline": "A Celebration of Authentic Taste.",
-    "subtitle": "The warmth of tradition and crisp regional flavours, thoughtfully packed for your home.",
-    "primaryCta": "Explore Collection",
-    "secondaryCta": "Read Our Story",
-    "provisionalNote": "Note: Delivery coverage and service timelines are provisional until confirmed by the business."
+    "location": "Chandni Chowk · Mayani, Satara",
+    "lineOne": "A Celebration of",
+    "lineTwo": "Authentic Taste.",
+    "subtitle": "Traditional mithai, crisp namkeen and festive gifts from Bahar Hotel in Mayani, Maharashtra.",
+    "primaryCta": "Shop the collection",
+    "visit": "Visit Bahar",
+    "unwrap": "Open the box",
+    "welcome": "Welcome to Bahar Hotel",
+    "streetAlt": "An illustrated view of Bahar Hotel in Mayani",
+    "artAlt": "Laddus, pedhas and kaju katli floating above a festive gift box",
+    "previous": "Previous product",
+    "next": "Next product",
+    "close": "Close tour"
   },
   "values": {
     "heading": "The Bahar Standard",
@@ -49,8 +57,8 @@
     }
   },
   "categories": {
-    "eyebrow": "Browse by Category",
-    "heading": "From Heritage Mithai to Crisp Farsan",
+    "eyebrow": "The Bahar collection",
+    "heading": "Shop by category",
     "viewAll": "View All"
   },
   "products": {
@@ -79,8 +87,8 @@
   "story": {
     "eyebrow": "Our Heritage",
     "heading": "From Bahar Hotel to The Bahar Foods",
-    "body": "In Mayani (Khatav Taluka, Satara District), Bahar Hotel, Bahar Namkeen & Sweets, and Bahar Cold Drinks have built lasting community trust. The Bahar Foods brings our packaged sweets, namkeen, farsan, bakery delights, dry fruits, and festive hampers into a dedicated digital storefront.",
-    "secondaryNote": "Bahar Hotel and Bahar Cold Drinks continue to serve guests locally in Mayani."
+    "body": "Our story begins at Chandni Chowk in Mayani. Here you can explore a few favourites from our counter, from crisp chakli for afternoon tea to a box of sweets for a family celebration.",
+    "secondaryNote": "An artist’s impression of Bahar Hotel in Mayani"
   },
   "gifting": {
     "eyebrow": "Festivals & Celebrations",
